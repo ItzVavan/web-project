@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакты | PermTravel</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" type="text/javascript"></script>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="logo"><h1>PermTravel.</h1></div>
+            <nav>
+                <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+                <ul class="nav-links" id="nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="catalog.html">Афиша</a></li>
+                    <li><a href="contacts.html" style="color:var(--primary)">Контакты</a></li>
+                    <li><a href="feedback.html">Заявка</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+                <div>
+                    <h2 style="font-size: 2.5rem;">Наш офис</h2>
+                    <p style="color: #666;">г. Пермь, ул. Ленина, 23 (ЦУМ)</p>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font-weight: 700; color: var(--primary);">+7 (342) 222-33-22</p>
+                    <p style="font-size: 0.9rem; color: #999;">Ежедневно с 09:00 до 21:00</p>
+                </div>
+            </div>
+
+            <div id="map" style="width: 100%; height: 500px; border-radius: 30px; box-shadow: var(--shadow); border: 1px solid #eee;"></div>
+        </main>
+
+        <footer><p>&copy; 2026 PermTravel. Путешествуй вместе с нами</p></footer>
+    </div>
+
+    <script src="main.js"></script>
+    <script>
+        ymaps.ready(init);
+
+        function init() {
+            const myCoords = [58.0115, 56.2376];
+
+            const myMap = new ymaps.Map("map", {
+                center: myCoords,
+                zoom: 15,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            const myPlacemark = new ymaps.Placemark(myCoords, {
+                hintContent: 'Офис PermTravel',
+                balloonContent: `
+                    <div style="padding: 10px;">
+                        <h4 style="color: #3498db;">PermTravel</h4>
+                        <p>Приходите за картами и гидами!</p>
+                        <img src="https://loremflickr.com/200/100/city" style="border-radius: 5px; margin-top: 5px;">
+                    </div>
+                `
+            }, {
+                preset: 'islands#blueDotIconWithCaption',
+                iconColor: '#3498db'
+            });
+
+            myMap.geoObjects.add(myPlacemark);
+
+            ymaps.geolocation.get({
+                mapStateAutoApply: true
+            }).then(function (result) {
+                result.geoObjects.options.set('preset', 'islands#redCircleIcon');
+                myMap.geoObjects.add(result.geoObjects);
+            });
+        }
+    </script>
+</body>
+</html>

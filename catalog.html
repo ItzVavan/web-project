@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><title>Афиша | PermTravel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="logo"><h1>PermTravel.</h1></div>
+            <nav>
+                <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+                <ul class="nav-links" id="nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="catalog.html" style="color:var(--primary)">Афиша</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="feedback.html">Заявка</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h2 style="font-size: 2.5rem; margin-bottom: 40px;">Места и события</h2>
+            <div class="card-container" id="catalog"></div>
+        </main>
+        <footer><p>&copy; 2026 PermTravel</p></footer>
+    </div>
+    <script src="main.js"></script>
+    <script>
+    const items = [
+        {
+            t: "Кунгурская ледяная пещера",
+            d: "Одна из самых известных природных достопримечательностей Пермского края.",
+            img: "images-c/1.jpg"
+        },
+        {
+            t: "Белогорский монастырь",
+            d: "Красивое историческое место с живописными видами и архитектурой.",
+            img: "images-c/2.jpg"
+        },
+        {
+            t: "Хохловка",
+            d: "Архитектурно-этнографический музей под открытым небом.",
+            img: "images-c/3.jpg"
+        },
+        {
+            t: "Каменный город",
+            d: "Уникальный природный памятник с каменными лабиринтами.",
+            img: "images-c/4.jpg"
+        },
+        {
+            t: "Гора Колпаки",
+            d: "Популярное место для прогулок, походов и красивых фотографий.",
+            img: "images-c/5.jpg"
+        },
+        {
+            t: "Усьвинские столбы",
+            d: "Скальные образования на реке Усьве, известные среди туристов.",
+            img: "images-c/6.jpg"
+        },
+        {
+            t: "Вишерский заповедник",
+            d: "Отличное место для прогулок, отдыха и городских мероприятий.",
+            img: "images-c/7.jpg"
+        },
+        {
+            t: "Чердынь",
+            d: "Современное пространство для выставок и культурных событий.",
+            img: "images-c/8.jpg"
+        },
+        {
+            t: "Музей PERMM",
+            d: "Старинный город с богатой историей и атмосферой русского Севера.",
+            img: "images-c/9.png"
+        },
+        {
+            t: "Пермская набережная",
+            d: "Природная территория с красивыми лесами, реками и маршрутами.",
+            img: "images-c/10.jpg"
+        }
+    ];
+
+    const cat = document.getElementById('catalog');
+
+    items.forEach(item => {
+        cat.innerHTML += `
+            <div class="card">
+                <img src="${item.img}" alt="${item.t}">
+                <div class="card-content">
+                    <h3>${item.t}</h3>
+                    <p>${item.d}</p>
+                    <a href="#" class="btn">Посетить</a>
+                </div>
+            </div>`;
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PermTravel | Главная</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="logo"><h1>PermTravel.</h1></div>
+            <nav>
+                <div class="burger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+                <ul class="nav-links" id="nav">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="news.html">Новости</a></li>
+                    <li><a href="catalog.html">Афиша</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li><a href="feedback.html">Заявка</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+    <section class="hero-slider" id="slider">
+        <h2 id="slide-text">Добро пожаловать в Пермь</h2>
+        <p id="slide-desc">Ваше путешествие начинается здесь</p>
+    </section>
+
+    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 40px; align-items: start;">
+
+        <div>
+            <h2 style="font-size: 2rem; margin-bottom: 20px;">Исследуй край</h2>
+            <p style="font-size: 1.1rem; color: #555;">
+                Пермский край — это место, где природа Урала встречается с великой историей и современным искусством. 
+                Откройте для себя новые маршруты и незабываемые впечатления.
+            </p>
+            <br>
+            <a href="catalog.html" class="btn">Смотреть афишу</a>
+        </div>
+
+        <div class="calendar-card">
+            <div class="calendar-header">
+                <h3 id="month-year">Март 2026</h3>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+            </div>
+            <div class="calendar-days" id="calendar-days">
+            </div>
+        </div>
+    </div>
+</main>
+
+        <footer><p>&copy; 2026 PermTravel. Сделано с любовью к Уралу</p></footer>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

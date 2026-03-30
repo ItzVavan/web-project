@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><title>Заявка | PermTravel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-card { background: white; padding: 40px; border-radius: 30px; box-shadow: var(--shadow); }
+        .grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select, textarea { 
+            padding: 15px; border: 1px solid #eee; border-radius: 12px; 
+            font-size: 1rem; background: #f9f9f9; width: 100%; transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); outline: none; background: white; }
+        table { width: 100%; border-collapse: collapse; margin-top: 40px; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); background: white; }
+        th, td { padding: 20px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: var(--primary); color: white; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header><div class="logo"><h1>PermTravel.</h1></div><nav><ul class="nav-links"><li><a href="index.html">Назад</a></li></ul></nav></header>
+        <main>
+            <div class="form-card">
+                <h2>Оставить заявку на тур</h2><br>
+                <form id="f" class="grid-form">
+                    <input type="text" id="i1" placeholder="Ваше Имя" required>
+                    <input type="email" id="i2" placeholder="Email" required>
+                    <input type="tel" id="i3" placeholder="Телефон">
+                    <input type="text" id="i4" placeholder="Город">
+                    <input type="date" id="i5">
+                    <input type="number" id="i6" placeholder="Кол-во человек">
+                    <select id="i7"><option>Хочу экскурсию</option><option>Хочу сплав</option></select>
+                    <input type="text" id="i8" placeholder="Промокод">
+                    <input type="text" id="i9" placeholder="Откуда узнали">
+                    <textarea id="i10" placeholder="Комментарий" style="grid-column: span 2;"></textarea>
+                    <button type="submit" class="btn" style="grid-column: span 2;">Отправить заявку</button>
+                </form>
+            </div>
+            <table id="table">
+                <thead><tr><th>Имя</th><th>Email</th><th>Тип услуги</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </main>
+    </div>
+    <script>
+        const form = document.getElementById('f');
+        const render = () => {
+            const data = JSON.parse(localStorage.getItem('requests') || '[]');
+            document.querySelector('#table tbody').innerHTML = data.map(d => `<tr><td>${d.n}</td><td>${d.e}</td><td>${d.t}</td></tr>`).join('');
+        };
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            const data = JSON.parse(localStorage.getItem('requests') || '[]');
+            data.push({ n: document.getElementById('i1').value, e: document.getElementById('i2').value, t: document.getElementById('i7').value });
+            localStorage.setItem('requests', JSON.stringify(data));
+            render(); form.reset();
+        };
+        render();
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
